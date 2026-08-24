@@ -1,0 +1,24 @@
+version: 2
+
+sources:
+ - name: tpch 
+   description: 'tpch sample data  hosted in snowflake'
+   database: 'SNOWFLAKE_SAMPLE_DATA'
+   schema: 'TPCH_SF1'
+   tables: 
+    - name: customer
+      description: 'customer master table'
+    - name: lineitem
+      description: 'individual lines present in order'
+    - name: nation
+      description:  'nations master data'
+    - name: orders
+      description: 'transaction table present at order granularity'
+    - name: part 
+      description: 'item parts master table'
+    - name: partsupp 
+      description: 'parts supplied and their meta data'
+    - name: supplier
+      description: 'supplier master table'
+    - name: region
+      description: 'region master table'
