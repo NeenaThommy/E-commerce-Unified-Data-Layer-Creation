@@ -1,0 +1,61 @@
+version: 2
+
+sources:
+  - name: tpch
+    description: "this is for tpch data from snowflake"
+    database: SNOWFLAKE_SAMPLE_DATA
+    schema: TPCH_SF1
+    tables:
+      - name: customer
+        description: "customer master table"
+        columns:
+          - name: C_CUSTKEY
+            description: 'Primary key for customer.'
+            tests: [unique, not_null]
+          - name: C_NATIONKEY
+            description: 'FK to NATION table.'
+            tests: [not_null]
+          - name: C_MKTSEGMENT
+            description: 'Market segment (AUTOMOBILE, BUILDING, FURNITURE, MACHINERY, HOUSEHOLD).'
+      - name: LINEITEM
+        description: "individual lines present in the order"
+        columns:
+          - name: L_ORDERKEY
+            tests: [not_null]
+          - name: L_LINENUMBER
+            tests: [not_null]
+      - name: NATION
+        description: "nation master data"
+        columns:
+          - name: N_NATIONKEY
+            tests: [unique, not_null]
+      - name: ORDERS
+        description: "transaction table present at order granilarity"
+        columns:
+          - name: O_ORDERKEY
+            tests: [unique, not_null]
+          - name: O_CUSTKEY
+            tests: [not_null]
+          - name: O_ORDERSTATUS
+      - name: PART
+        description: "line parts master table"
+        columns:
+          - name: P_PARTKEY
+            tests: [unique, not_null]
+      - name: PARTSUPP
+        description: "part supplier table"
+        columns:
+          - name: PS_PARTKEY
+            tests: [not_null]
+          - name: PS_SUPPKEY
+            tests: [not_null]
+      - name: REGION
+        description: "region master table"
+        columns:
+          - name: R_REGIONKEY
+            tests: [unique, not_null]
+      - name: SUPPLIER
+        description: "supplier master table"
+        columns:
+          - name: S_SUPPKEY
+            tests: [unique,not_null]
