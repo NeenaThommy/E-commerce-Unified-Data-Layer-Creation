@@ -12,7 +12,8 @@
 with order_items as (
     select * from {{ref('int_order_items')}}
     {% if is_incremental() %}
-        where ship_date > (select max(ship_date) from {{this}})
+        where ship_date >= (select coalesce(dateadd(day,-3,max(ship_date)),'1900-01-01'::date)
+         from {{this}})
     {%endif%}
     ),
 customers as (
